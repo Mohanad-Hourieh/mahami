@@ -76,7 +76,7 @@ details.donebox summary::-webkit-details-marker{display:none}
 .hint{font-size:13px;color:var(--faint);margin:6px 2px 0}
 .save{width:100%;height:56px;border-radius:14px;background:var(--acc);color:#fff;font-size:18px;font-weight:700;margin-top:18px}
 .del{width:100%;height:48px;border-radius:12px;color:#ff8a80;margin-top:8px;font-weight:600}
-.remrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.remrow{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .remrow button{min-height:46px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600}
 .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
 .mbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:0 4px;border-bottom:1px solid var(--line);font-size:16px;text-align:start}
@@ -148,7 +148,6 @@ details.donebox summary::-webkit-details-marker{display:none}
     <div class="seg" id="tRem">
       <button type="button" data-v="" aria-pressed="true" data-t="remNone"></button>
       <button type="button" data-v="cal" aria-pressed="false" data-t="remCal"></button>
-      <button type="button" data-v="alarm" aria-pressed="false" data-t="remAlarm"></button>
     </div>
     <p class="hint" id="remHint"></p>
     <button type="button" class="tog" id="tStar" aria-pressed="false" data-t="important"></button>
@@ -157,7 +156,6 @@ details.donebox summary::-webkit-details-marker{display:none}
     <div id="editExtras" hidden>
       <div class="remrow">
         <button type="button" id="againCal" data-t="againCal"></button>
-        <button type="button" id="againAlarm" data-t="againAlarm"></button>
       </div>
       <button type="button" class="del" id="tDel" data-t="delete"></button>
     </div>
@@ -181,22 +179,22 @@ details.donebox summary::-webkit-details-marker{display:none}
 const T={
  ar:{todayLbl:"مهام اليوم",all:"الكل",personal:"شخصي",work:"شغل",addBtn:"+ مهمة",whichList:"بأي قائمة؟",project:"لأي زبون أو مشروع؟",projPh:"مثلاً اسم الزبون",when:"إمتى؟",today:"اليوم",tomorrow:"بكرا",nextWeek:"الأسبوع الجاي",noDate:"بلا تاريخ",
   repeat:"بتتكرر؟",rNone:"لا",rDay:"كل يوم",rWeek:"كل أسبوع",rMonth:"كل شهر",remind:"تذكير",remNone:"بلا",remCal:"بالتقويم",remAlarm:"منبّه",important:"مهمّة كتير",notePh:"ملاحظة (اختياري)",titlePh:"شو بدك تعمل؟",save:"احفظ",delete:"احذف المهمة",
-  againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح التقويم والمهمة جاهزة، اكبس حفظ هنيك. التقويم بيذكّرك حتى لو التطبيق مسكّر.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
+  againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح Google Calendar والمهمة جاهزة، اكبس Save هنيك. بعدها تقويم موبايلك بيذكّرك حتى لو التطبيق مسكّر. بدّه إنترنت لحظة الحفظ بس.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
   late:"متأخر",grpLate:"متأخر",grpToday:"اليوم",grpTomorrow:"بكرا",grpLater:"الجاي",grpNoDate:"بلا تاريخ",grpDone:n=>`خلصت (${n})`,
   sub:(late,tom)=>[late?`<b>${late} متأخر</b>`:"",tom?`${tom} بكرا`:""].filter(Boolean).join(" · ")||"ما في شي متأخر",
   empty:"ما في مهام هون.\nاكبس «+ مهمة» تحت.",typeTitle:"اكتب شو المهمة.",done:"خلصت",undone:"رجعت",undo:"تراجع",deleted:"انحذفت",next:"المرة الجاية",
   backup:"نسخة احتياطية",backupSub:"ابعتها للابتوب",restore:"استرجاع",restoreSub:"من ملف نسخة",clearDone:"امسح اللي خلصوا",langLbl:"اللغة",restored:n=>`انضاف ${n} مهمة`,badFile:"الملف مو نسخة صحيحة",cleared:n=>`انمسح ${n}`,
-  aboutRem:"التطبيق ما بيقدر يرن لحاله وهو مسكّر، فبيسلّم التذكير للتقويم أو للمنبّه بموبايلك.",
+  aboutRem:"التطبيق ما بيقدر يرن لحاله وهو مسكّر، فبيحط التذكير بـ Google Calendar وتقويم موبايلك بيرن. المنبّه ما بيقدر يضبطه تطبيق من رابط.",offline:"التذكير بالتقويم بدّه إنترنت. المهمة انحفظت، ولما يرجع النت افتحها واكبس «ضيفها للتقويم».",
   noStore:"⚠ هالمتصفح ما عم يخلّي التطبيق يحفظ، فكل شي بتسجّله رح يختفي. افتح الرابط بـ Chrome نفسه ونزّله من ⋮ ← Add to home screen، وافتحه دايماً من أيقونته.",notInstalled:"لحتى ما تضيع مهامك: نزّل التطبيق من ⋮ ← Add to home screen وافتحه دايماً من الأيقونة.",
   noIntent:"هالجهاز ما بيفتح التقويم من هون. نزل ملف تقويم، افتحه."},
  en:{todayLbl:"Tasks today",all:"All",personal:"Personal",work:"Work",addBtn:"+ Task",whichList:"Which list?",project:"Which client or project?",projPh:"e.g. client name",when:"When?",today:"Today",tomorrow:"Tomorrow",nextWeek:"Next week",noDate:"No date",
   repeat:"Repeats?",rNone:"No",rDay:"Daily",rWeek:"Weekly",rMonth:"Monthly",remind:"Reminder",remNone:"None",remCal:"Calendar",remAlarm:"Alarm",important:"Important",notePh:"Note (optional)",titlePh:"What do you need to do?",save:"Save",delete:"Delete task",
-  againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, your calendar opens with the task filled in; tap save there. The calendar reminds you even when this app is closed.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
+  againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, Google Calendar opens with the task filled in; tap Save there. Your phone's calendar then reminds you even when this app is closed. Needs internet only at that moment.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
   late:"late",grpLate:"Late",grpToday:"Today",grpTomorrow:"Tomorrow",grpLater:"Later",grpNoDate:"No date",grpDone:n=>`Done (${n})`,
   sub:(late,tom)=>[late?`<b>${late} late</b>`:"",tom?`${tom} tomorrow`:""].filter(Boolean).join(" · ")||"Nothing late",
   empty:"No tasks here.\nTap + Task below.",typeTitle:"Type the task first.",done:"Done",undone:"Back on the list",undo:"Undo",deleted:"Deleted",next:"Next one",
   backup:"Backup file",backupSub:"send it to the laptop",restore:"Restore",restoreSub:"from a backup file",clearDone:"Clear finished",langLbl:"Language",restored:n=>`Added ${n} tasks`,badFile:"That file isn't a valid backup",cleared:n=>`Cleared ${n}`,
-  aboutRem:"The app can't ring by itself while it's closed, so it hands reminders to your phone's calendar or alarm clock.",
+  aboutRem:"The app can't ring by itself while it's closed, so it puts the reminder in Google Calendar and your phone's calendar rings. An app opened from a link can't set alarm-clock alarms.",offline:"Calendar reminders need internet. The task is saved; when you're back online, open it and tap Add to calendar.",
   noStore:"⚠ This browser isn't letting the app save, so anything you add will disappear. Open the link in Chrome itself, install it from ⋮ → Add to home screen, and always open it from its icon.",notInstalled:"So your tasks stay safe: install the app from ⋮ → Add to home screen and always open it from the icon.",
   noIntent:"This device can't open the calendar from here, so a calendar file was downloaded; open it."}
 };
@@ -277,9 +275,17 @@ function icsFile(x){
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//mahami//EN","BEGIN:VEVENT","UID:"+x.id+"@mahami","DTSTAMP:"+dt(Date.now()),"DTSTART:"+dt(s),"DTEND:"+dt(s+30*6e4),"SUMMARY:"+txt(x.t),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+txt(x.t),"TRIGGER:-PT10M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="mahami.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
 }
+function gcalUrl(x){
+  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"";const z=n=>String(n).padStart(2,"0");
+  let dates;if(!x.time){dates=x.date.replace(/-/g,"")+"/"+addDays(x.date,1).replace(/-/g,"")}
+  else{const [h,m]=x.time.split(":").map(Number),e=new Date(2000,0,1,h,m+30);const end=(e.getDate()>1?addDays(x.date,1):x.date).replace(/-/g,"");
+    dates=x.date.replace(/-/g,"")+"T"+z(h)+z(m)+"00/"+end+"T"+z(e.getHours())+z(e.getMinutes())+"00"}
+  const desc=[x.list==="w"&&x.proj?x.proj:"",x.note||""].filter(Boolean).join(" · ");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.t)+"&dates="+dates+(desc?"&details="+encodeURIComponent(desc):"")+(tz?"&ctz="+encodeURIComponent(tz):"");
+}
 function fireReminder(x,kind){
-  if(kind==="alarm"){if(!x.time)return;if(isAndroid)location.href=alarmIntent(x);return}
-  if(kind==="cal"){if(!x.date)return;if(isAndroid){location.href=calIntent(x)}else{icsFile(x);toast(t("noIntent"))}}
+  if(kind==="alarm")kind="cal";
+  if(kind==="cal"){if(!x.date)return;if(!navigator.onLine){toast(t("offline"));return}const w=window.open(gcalUrl(x),"_blank");if(!w)location.href=gcalUrl(x)}
 }
 
 /* add / edit sheet */
@@ -322,7 +328,6 @@ $("f").addEventListener("submit",e=>{
   if(x.rem&&(!prev||prev.rem!==x.rem||prev.date!==x.date||prev.time!==x.time))fireReminder(x,x.rem);
 });
 $("againCal").addEventListener("click",()=>{const x=tasks.find(y=>y.id===editing);if(!x)return;if(!$("tDate").value){$("err").textContent=t("needDate");return}x.date=$("tDate").value;x.time=$("tTime").value||"";x.rem="cal";save();render();fireReminder(x,"cal")});
-$("againAlarm").addEventListener("click",()=>{const x=tasks.find(y=>y.id===editing);if(!x)return;if(!$("tTime").value){$("err").textContent=t("needTime");return}x.time=$("tTime").value;x.date=$("tDate").value||today();x.rem="alarm";save();render();fireReminder(x,"alarm")});
 $("tDel").addEventListener("click",()=>{const i=tasks.findIndex(y=>y.id===editing);if(i<0)return;const [x]=tasks.splice(i,1);save();closeSheets();render();toast(t("deleted"),()=>{tasks.push(x);save();render()})});
 
 /* tick a task; a repeating one gets its next date */
