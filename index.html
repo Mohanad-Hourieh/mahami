@@ -168,6 +168,8 @@ details.donebox summary::-webkit-details-marker{display:none}
   <button class="mbtn" id="backup" type="button"><b data-t="backup"></b><span data-t="backupSub"></span></button>
   <label class="mbtn" style="cursor:pointer"><b data-t="restore"></b><span data-t="restoreSub"></span><input id="restoreFile" type="file" accept=".json,application/json" hidden></label>
   <button class="mbtn" id="clearDone" type="button"><b data-t="clearDone"></b><span id="doneCount"></span></button>
+  <button class="mbtn" id="soundBtn" type="button" hidden><b data-t="soundLbl"></b><span id="soundName"></span></button>
+  <button class="mbtn" id="testRem" type="button" hidden><b data-t="testRem"></b><span id="remCount"></span></button>
   <button class="mbtn" id="lang" type="button"><b data-t="langLbl"></b><span id="langName"></span></button>
   <p class="small" data-t="aboutRem"></p>
 </section>
@@ -179,7 +181,7 @@ details.donebox summary::-webkit-details-marker{display:none}
 const T={
  ar:{todayLbl:"مهام اليوم",all:"الكل",personal:"شخصي",work:"شغل",addBtn:"+ مهمة",whichList:"بأي قائمة؟",project:"لأي زبون أو مشروع؟",projPh:"مثلاً اسم الزبون",when:"إمتى؟",today:"اليوم",tomorrow:"بكرا",nextWeek:"الأسبوع الجاي",noDate:"بلا تاريخ",
   repeat:"بتتكرر؟",rNone:"لا",rDay:"كل يوم",rWeek:"كل أسبوع",rMonth:"كل شهر",remind:"تذكير",remNone:"بلا",remCal:"بالتقويم",remAlarm:"منبّه",important:"مهمّة كتير",notePh:"ملاحظة (اختياري)",titlePh:"شو بدك تعمل؟",save:"احفظ",delete:"احذف المهمة",
-  remAt:"بوقتها",rem15:"قبل ربع ساعة",rem60:"قبل ساعة",remHintNative:"رح يوصلك إشعار برنّة عالموبايل، حتى لو التطبيق مسكّر وبلا إنترنت.",needTimeN:"التذكير بدّه ساعة. اختار ساعة.",permDenied:"الإشعارات مسكّرة. افتح إعدادات التطبيق وشغّل الإشعارات لـ «مهامي».",exactAsk:"لحتى يرن بوقته بالضبط: شغّل «مهامي» بالشاشة اللي رح تفتح (Alarms & reminders).",aboutNative:"التذكيرات بتوصلك كإشعار من التطبيق نفسه، حتى لو مسكّر وبلا إنترنت.",againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح Google Calendar والمهمة جاهزة، اكبس Save هنيك. بعدها تقويم موبايلك بيذكّرك حتى لو التطبيق مسكّر. بدّه إنترنت لحظة الحفظ بس.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
+  soundLbl:"صوت التذكير",soundAlarm:"رنّة منبّه، حتى عالصامت",soundNormal:"إشعار عادي",testRem:"جرّب تذكير بعد دقيقة",testRemSub:"لتتأكد إنه بيرن",testSet:"انضبط تذكير تجربة بعد دقيقة. سكّر الشاشة واستنى.",remCount:n=>`تذكيرات مضبوطة: ${n}`,remErr:e=>`ما انضبط التذكير: ${e}`,remAt:"بوقتها",rem15:"قبل ربع ساعة",rem60:"قبل ساعة",remHintNative:"رح يوصلك إشعار برنّة عالموبايل، حتى لو التطبيق مسكّر وبلا إنترنت.",needTimeN:"التذكير بدّه ساعة. اختار ساعة.",permDenied:"الإشعارات مسكّرة. افتح إعدادات التطبيق وشغّل الإشعارات لـ «مهامي».",exactAsk:"لحتى يرن بوقته بالضبط: شغّل «مهامي» بالشاشة اللي رح تفتح (Alarms & reminders).",aboutNative:"التذكيرات بتوصلك كإشعار من التطبيق نفسه، حتى لو مسكّر وبلا إنترنت.",againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح Google Calendar والمهمة جاهزة، اكبس Save هنيك. بعدها تقويم موبايلك بيذكّرك حتى لو التطبيق مسكّر. بدّه إنترنت لحظة الحفظ بس.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
   late:"متأخر",grpLate:"متأخر",grpToday:"اليوم",grpTomorrow:"بكرا",grpLater:"الجاي",grpNoDate:"بلا تاريخ",grpDone:n=>`خلصت (${n})`,
   sub:(late,tom)=>[late?`<b>${late} متأخر</b>`:"",tom?`${tom} بكرا`:""].filter(Boolean).join(" · ")||"ما في شي متأخر",
   empty:"ما في مهام هون.\nاكبس «+ مهمة» تحت.",typeTitle:"اكتب شو المهمة.",done:"خلصت",undone:"رجعت",undo:"تراجع",deleted:"انحذفت",next:"المرة الجاية",
@@ -189,7 +191,7 @@ const T={
   noIntent:"هالجهاز ما بيفتح التقويم من هون. نزل ملف تقويم، افتحه."},
  en:{todayLbl:"Tasks today",all:"All",personal:"Personal",work:"Work",addBtn:"+ Task",whichList:"Which list?",project:"Which client or project?",projPh:"e.g. client name",when:"When?",today:"Today",tomorrow:"Tomorrow",nextWeek:"Next week",noDate:"No date",
   repeat:"Repeats?",rNone:"No",rDay:"Daily",rWeek:"Weekly",rMonth:"Monthly",remind:"Reminder",remNone:"None",remCal:"Calendar",remAlarm:"Alarm",important:"Important",notePh:"Note (optional)",titlePh:"What do you need to do?",save:"Save",delete:"Delete task",
-  remAt:"On time",rem15:"15 min before",rem60:"1 hour before",remHintNative:"You'll get a notification with sound on this phone, even when the app is closed and offline.",needTimeN:"A reminder needs a time.",permDenied:"Notifications are off. Turn them on for «مهامي» in the app settings.",exactAsk:"So it rings on time: switch «مهامي» on in the screen that opens (Alarms & reminders).",aboutNative:"Reminders come as notifications from the app itself, even when it's closed and offline.",againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, Google Calendar opens with the task filled in; tap Save there. Your phone's calendar then reminds you even when this app is closed. Needs internet only at that moment.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
+  soundLbl:"Reminder sound",soundAlarm:"Alarm ring, even on silent",soundNormal:"Normal notification",testRem:"Test reminder in 1 minute",testRemSub:"to check it rings",testSet:"Test reminder set for 1 minute from now. Lock the screen and wait.",remCount:n=>`Reminders set: ${n}`,remErr:e=>`Reminder not set: ${e}`,remAt:"On time",rem15:"15 min before",rem60:"1 hour before",remHintNative:"You'll get a notification with sound on this phone, even when the app is closed and offline.",needTimeN:"A reminder needs a time.",permDenied:"Notifications are off. Turn them on for «مهامي» in the app settings.",exactAsk:"So it rings on time: switch «مهامي» on in the screen that opens (Alarms & reminders).",aboutNative:"Reminders come as notifications from the app itself, even when it's closed and offline.",againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, Google Calendar opens with the task filled in; tap Save there. Your phone's calendar then reminds you even when this app is closed. Needs internet only at that moment.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
   late:"late",grpLate:"Late",grpToday:"Today",grpTomorrow:"Tomorrow",grpLater:"Later",grpNoDate:"No date",grpDone:n=>`Done (${n})`,
   sub:(late,tom)=>[late?`<b>${late} late</b>`:"",tom?`${tom} tomorrow`:""].filter(Boolean).join(" · ")||"Nothing late",
   empty:"No tasks here.\nTap + Task below.",typeTitle:"Type the task first.",done:"Done",undone:"Back on the list",undo:"Undo",deleted:"Deleted",next:"Next one",
@@ -368,26 +370,33 @@ $("restoreFile").addEventListener("change",async e=>{
 /* native app: reminders as phone notifications */
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=NATIVE&&Capacitor.Plugins?Capacitor.Plugins.LocalNotifications:null;
+const AR=NATIVE&&Capacitor.Plugins?Capacitor.Plugins.AlarmRinger:null;
 const nid=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
 const remOff=r=>r==="15"?15:r==="60"?60:0;
-let syncing=false,syncAgain=false;
+let testAt=0,syncing=false,syncAgain=false,permOK=false,soundMode=ls.get("tk.sound","alarm");
+const chan=()=>soundMode==="normal"?"reminders":"alarms";
+const within=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 async function syncReminders(){
-  if(!LN)return;if(syncing){syncAgain=true;return}syncing=true;
-  try{const p=await LN.getPending();if(p&&p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+  if(!LN||!permOK)return;if(syncing){syncAgain=true;return}syncing=true;
+  try{const p=await within(LN.getPending(),8000);if(p&&p.notifications&&p.notifications.length)await within(LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))}),8000);
     const now=Date.now(),list=[];
     for(const x of tasks){if(x.done||!x.rem||!x.date||!x.time)continue;const at=startMs(x)-remOff(x.rem)*6e4;if(at<=now+5000)continue;
-      list.push({id:nid(x.id),title:x.t,body:[x.list==="w"&&x.proj?x.proj:"",fmtTime(x.time),x.note||""].filter(Boolean).join(" · "),schedule:{at:new Date(at),allowWhileIdle:true},channelId:"reminders",extra:{id:x.id}})}
+      list.push({id:nid(x.id),title:x.t,body:[x.list==="w"&&x.proj?x.proj:"",fmtTime(x.time),x.note||""].filter(Boolean).join(" · ")||t("remind"),schedule:{at:new Date(at),allowWhileIdle:true},channelId:chan(),extra:{id:x.id}})}
     list.sort((a,b)=>a.schedule.at-b.schedule.at);
-    if(list.length)await LN.schedule({notifications:list.slice(0,60)});
-  }catch(e){console.log("sync",e)}
+    if(AR){await within(AR.cancelAll(),8000);if(testAt>Date.now()+3000)await within(AR.set({id:7,at:testAt,title:"مهامي",body:t("testSet")}),5000)}
+    if(soundMode!=="normal"&&AR){for(const n of list.slice(0,60))await within(AR.set({id:n.id,at:n.schedule.at.getTime(),title:n.title,body:n.body}),5000)}
+    else if(list.length)await within(LN.schedule({notifications:list.slice(0,60)}),10000);
+    remCountUI();
+  }catch(e){toast(t("remErr")((e&&e.message)||String(e)))}
   syncing=false;if(syncAgain){syncAgain=false;syncReminders()}
 }
+async function remCountUI(){if(!LN)return;try{const p=await within(LN.getPending(),5000);let n=(p&&p.notifications||[]).length;if(AR){const c=await within(AR.count(),5000);n+=(c&&c.count)||0}$("remCount").textContent=t("remCount")(n)}catch(e){}}
 async function ensurePerms(){
   if(!LN)return false;
-  try{let st=await LN.checkPermissions();if(st.display!=="granted")st=await LN.requestPermissions();
+  try{let st=await within(LN.checkPermissions(),8000);if(st.display!=="granted")st=await LN.requestPermissions();
     if(st.display!=="granted"){toast(t("permDenied"));return false}
-    try{const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm&&ex.exact_alarm!=="granted"){toast(t("exactAsk"));await LN.changeExactNotificationSetting()}}catch(e){}
-    return true}catch(e){return false}
+    try{const ex=await within(LN.checkExactNotificationSetting(),8000);if(ex&&ex.exact_alarm&&ex.exact_alarm!=="granted"){toast(t("exactAsk"));await LN.changeExactNotificationSetting()}}catch(e){}
+    permOK=true;return true}catch(e){toast(t("remErr")((e&&e.message)||String(e)));return false}
 }
 if(NATIVE){
   $("tRem").innerHTML=["","at","15","60"].map((v,i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}" data-t="${["remNone","remAt","rem15","rem60"][i]}"></button>`).join("");
@@ -396,6 +405,18 @@ if(NATIVE){
   try{LN&&LN.createChannel({id:"reminders",name:"تذكيرات · Reminders",importance:5,visibility:1,vibration:true})}catch(e){}
   try{const A=Capacitor.Plugins.App;A&&A.addListener("backButton",()=>{if(document.querySelector(".sheet.open"))closeSheets();else A.exitApp()})}catch(e){}
   try{LN&&LN.addListener("localNotificationActionPerformed",()=>render())}catch(e){}
+  $("testRem").hidden=false;$("soundBtn").hidden=false;
+  const soundUI=()=>{$("soundName").textContent=soundMode==="normal"?t("soundNormal"):t("soundAlarm")};soundUI();
+  $("soundBtn").addEventListener("click",()=>{soundMode=soundMode==="normal"?"alarm":"normal";ls.set("tk.sound",soundMode);soundUI();syncReminders()});
+  $("lang").addEventListener("click",soundUI);
+  (async()=>{try{const st=await within(LN.checkPermissions(),8000);permOK=st.display==="granted";if(permOK)syncReminders();remCountUI()}catch(e){}})();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&permOK)syncReminders()});
+  $("testRem").addEventListener("click",async()=>{if(!(await ensurePerms()))return;
+    try{const at=Date.now()+60000;testAt=at;
+      if(soundMode!=="normal"&&AR)await within(AR.set({id:7,at,title:"مهامي",body:t("testSet")}),8000);
+      else await within(LN.schedule({notifications:[{id:7,title:"مهامي",body:t("testSet"),schedule:{at:new Date(at),allowWhileIdle:true},channelId:chan()}]}),10000);
+      closeSheets();toast(t("testSet"));remCountUI()}
+    catch(e){toast(t("remErr")((e&&e.message)||String(e)))}});
 }
 
 /* boot */
