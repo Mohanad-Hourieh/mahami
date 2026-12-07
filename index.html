@@ -179,7 +179,7 @@ details.donebox summary::-webkit-details-marker{display:none}
 const T={
  ar:{todayLbl:"مهام اليوم",all:"الكل",personal:"شخصي",work:"شغل",addBtn:"+ مهمة",whichList:"بأي قائمة؟",project:"لأي زبون أو مشروع؟",projPh:"مثلاً اسم الزبون",when:"إمتى؟",today:"اليوم",tomorrow:"بكرا",nextWeek:"الأسبوع الجاي",noDate:"بلا تاريخ",
   repeat:"بتتكرر؟",rNone:"لا",rDay:"كل يوم",rWeek:"كل أسبوع",rMonth:"كل شهر",remind:"تذكير",remNone:"بلا",remCal:"بالتقويم",remAlarm:"منبّه",important:"مهمّة كتير",notePh:"ملاحظة (اختياري)",titlePh:"شو بدك تعمل؟",save:"احفظ",delete:"احذف المهمة",
-  againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح Google Calendar والمهمة جاهزة، اكبس Save هنيك. بعدها تقويم موبايلك بيذكّرك حتى لو التطبيق مسكّر. بدّه إنترنت لحظة الحفظ بس.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
+  remAt:"بوقتها",rem15:"قبل ربع ساعة",rem60:"قبل ساعة",remHintNative:"رح يوصلك إشعار برنّة عالموبايل، حتى لو التطبيق مسكّر وبلا إنترنت.",needTimeN:"التذكير بدّه ساعة. اختار ساعة.",permDenied:"الإشعارات مسكّرة. افتح إعدادات التطبيق وشغّل الإشعارات لـ «مهامي».",exactAsk:"لحتى يرن بوقته بالضبط: شغّل «مهامي» بالشاشة اللي رح تفتح (Alarms & reminders).",aboutNative:"التذكيرات بتوصلك كإشعار من التطبيق نفسه، حتى لو مسكّر وبلا إنترنت.",againCal:"ضيفها للتقويم",againAlarm:"اضبط منبّه",remHintCal:"بعد الحفظ بيفتح Google Calendar والمهمة جاهزة، اكبس Save هنيك. بعدها تقويم موبايلك بيذكّرك حتى لو التطبيق مسكّر. بدّه إنترنت لحظة الحفظ بس.",remHintAlarm:"بعد الحفظ بيفتح المنبّه على هالساعة. المنبّه بيرن أول مرة بتجي هالساعة، فاستعمله لمهام اليوم أو بكرا.",needTime:"المنبّه بدّه ساعة. اختار ساعة.",needDate:"التذكير بدّه تاريخ.",
   late:"متأخر",grpLate:"متأخر",grpToday:"اليوم",grpTomorrow:"بكرا",grpLater:"الجاي",grpNoDate:"بلا تاريخ",grpDone:n=>`خلصت (${n})`,
   sub:(late,tom)=>[late?`<b>${late} متأخر</b>`:"",tom?`${tom} بكرا`:""].filter(Boolean).join(" · ")||"ما في شي متأخر",
   empty:"ما في مهام هون.\nاكبس «+ مهمة» تحت.",typeTitle:"اكتب شو المهمة.",done:"خلصت",undone:"رجعت",undo:"تراجع",deleted:"انحذفت",next:"المرة الجاية",
@@ -189,7 +189,7 @@ const T={
   noIntent:"هالجهاز ما بيفتح التقويم من هون. نزل ملف تقويم، افتحه."},
  en:{todayLbl:"Tasks today",all:"All",personal:"Personal",work:"Work",addBtn:"+ Task",whichList:"Which list?",project:"Which client or project?",projPh:"e.g. client name",when:"When?",today:"Today",tomorrow:"Tomorrow",nextWeek:"Next week",noDate:"No date",
   repeat:"Repeats?",rNone:"No",rDay:"Daily",rWeek:"Weekly",rMonth:"Monthly",remind:"Reminder",remNone:"None",remCal:"Calendar",remAlarm:"Alarm",important:"Important",notePh:"Note (optional)",titlePh:"What do you need to do?",save:"Save",delete:"Delete task",
-  againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, Google Calendar opens with the task filled in; tap Save there. Your phone's calendar then reminds you even when this app is closed. Needs internet only at that moment.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
+  remAt:"On time",rem15:"15 min before",rem60:"1 hour before",remHintNative:"You'll get a notification with sound on this phone, even when the app is closed and offline.",needTimeN:"A reminder needs a time.",permDenied:"Notifications are off. Turn them on for «مهامي» in the app settings.",exactAsk:"So it rings on time: switch «مهامي» on in the screen that opens (Alarms & reminders).",aboutNative:"Reminders come as notifications from the app itself, even when it's closed and offline.",againCal:"Add to calendar",againAlarm:"Set alarm",remHintCal:"After saving, Google Calendar opens with the task filled in; tap Save there. Your phone's calendar then reminds you even when this app is closed. Needs internet only at that moment.",remHintAlarm:"After saving, the clock opens with this time set. It rings the next time that hour comes, so use it for today or tomorrow.",needTime:"An alarm needs a time.",needDate:"A reminder needs a date.",
   late:"late",grpLate:"Late",grpToday:"Today",grpTomorrow:"Tomorrow",grpLater:"Later",grpNoDate:"No date",grpDone:n=>`Done (${n})`,
   sub:(late,tom)=>[late?`<b>${late} late</b>`:"",tom?`${tom} tomorrow`:""].filter(Boolean).join(" · ")||"Nothing late",
   empty:"No tasks here.\nTap + Task below.",typeTitle:"Type the task first.",done:"Done",undone:"Back on the list",undo:"Undo",deleted:"Deleted",next:"Next one",
@@ -212,7 +212,7 @@ const loc=()=>lang==="ar"?"ar-SY-u-nu-latn":"en-GB";
 let tasks=ls.get("tk.tasks",[]),view=ls.get("tk.view","all"),editing=null,form={},toastT=null,lastUndo=null;
 const isAndroid=/Android/i.test(navigator.userAgent);
 
-function save(){if(!ls.set("tk.tasks",tasks)){showWarn("noStore");return false}return true}
+function save(){if(!ls.set("tk.tasks",tasks)){showWarn("noStore");return false}if(typeof syncReminders==="function")setTimeout(syncReminders,0);return true}
 let warnKey="";function showWarn(k){warnKey=k;$("warn").textContent=k?t(k):"";$("warn").style.display=k?"block":"none"}
 function toast(msg,undoFn){$("tmsg").textContent=msg;lastUndo=undoFn||null;$("undo").style.display=undoFn?"":"none";$("toast").style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").style.display="none";lastUndo=null},undoFn?6000:2500)}
 const fmtDay=s=>new Date(s+"T12:00:00").toLocaleDateString(loc(),{weekday:"short",day:"numeric",month:"short"});
@@ -246,7 +246,7 @@ function render(){
     if(x.date&&groupOf(x,td,tm)!=="today"&&groupOf(x,td,tm)!=="tomorrow")meta.push(`<span class="${!x.done&&x.date<td?"late":""}">${esc(fmtDay(x.date))}</span>`);
     if(x.time)meta.push(esc(fmtTime(x.time)));
     if(x.rep)meta.push("↻ "+esc(repLbl(x.rep)));
-    if(x.rem)meta.push(esc(x.rem==="alarm"?t("remAlarm"):t("remCal")));
+    if(x.rem)meta.push(esc(({at:t("remAt"),"15":t("rem15"),"60":t("rem60"),alarm:t("remAlarm")})[x.rem]||t("remCal")));
     if(view==="all")meta.push(esc(x.list==="w"?t("work"):t("personal")));
     if(x.note)meta.push(esc(x.note));
     return `<div class="task${x.done?" done":""}" data-id="${esc(x.id)}"><button class="chk" type="button" aria-label="${esc(t("done"))}"><i></i></button><button class="body" type="button"><div class="tt">${x.star?'<span class="star">★</span>':""}${esc(x.t)}</div>${meta.length?`<div class="meta">${meta.map(m=>`<span>${m}</span>`).join("")}</div>`:""}</button><span></span></div>`};
@@ -284,6 +284,7 @@ function gcalUrl(x){
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.t)+"&dates="+dates+(desc?"&details="+encodeURIComponent(desc):"")+(tz?"&ctz="+encodeURIComponent(tz):"");
 }
 function fireReminder(x,kind){
+  if(NATIVE){ensurePerms().then(ok=>{if(ok)syncReminders()});return}
   if(kind==="alarm")kind="cal";
   if(kind==="cal"){if(!x.date)return;if(!navigator.onLine){toast(t("offline"));return}const w=window.open(gcalUrl(x),"_blank");if(!w)location.href=gcalUrl(x)}
 }
@@ -292,12 +293,12 @@ function fireReminder(x,kind){
 function setSeg(id,v){for(const b of document.querySelectorAll("#"+id+" button"))b.setAttribute("aria-pressed",b.dataset.v===v)}
 function quickUI(){const d=$("tDate").value,td=today();const q=!d?"none":d===td?"today":d===addDays(td,1)?"tomorrow":d===addDays(td,7)?"week":"";for(const b of document.querySelectorAll("#quick button"))b.setAttribute("aria-pressed",b.dataset.q===q)}
 function formUI(){setSeg("tList",form.list);setSeg("tRep",form.rep);setSeg("tRem",form.rem);$("projBox").hidden=form.list!=="w";$("tStar").setAttribute("aria-pressed",!!form.star);
-  $("remHint").textContent=form.rem==="cal"?t("remHintCal"):form.rem==="alarm"?t("remHintAlarm"):"";quickUI()}
+  $("remHint").textContent=!form.rem?"":NATIVE?t("remHintNative"):form.rem==="cal"?t("remHintCal"):"";quickUI()}
 function openSheet(id){$("scrim").classList.add("open");$(id).classList.add("open")}
 function closeSheets(){$("scrim").classList.remove("open");for(const s of document.querySelectorAll(".sheet"))s.classList.remove("open");if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 function openTask(x){
   editing=x?x.id:null;
-  form={list:x?x.list:(view==="w"?"w":"p"),rep:x?x.rep||"":"",rem:x?x.rem||"":"",star:x?!!x.star:false};
+  form={list:x?x.list:(view==="w"?"w":"p"),rep:x?x.rep||"":"",rem:x?((NATIVE&&(x.rem==="cal"||x.rem==="alarm"))?"at":x.rem||""):"",star:x?!!x.star:false};
   $("tTitle").value=x?x.t:"";$("tProj").value=x?x.proj||"":"";$("tDate").value=x?x.date||"":today();$("tTime").value=x?x.time||"":"";$("tNote").value=x?x.note||"":"";
   $("editExtras").hidden=!x;$("err").textContent="";formUI();openSheet("taskSheet");
 }
@@ -318,6 +319,7 @@ $("f").addEventListener("submit",e=>{
   if(!title){$("err").textContent=t("typeTitle");$("tTitle").focus();return}
   const date=$("tDate").value||"",time=$("tTime").value||"";
   if(form.rem&&!date){$("err").textContent=t("needDate");return}
+  if(form.rem&&NATIVE&&!time){$("err").textContent=t("needTimeN");$("tTime").focus();return}
   if(form.rem==="alarm"&&!time){$("err").textContent=t("needTime");$("tTime").focus();return}
   const base={t:title,list:form.list,proj:form.list==="w"?$("tProj").value.trim().slice(0,60):"",date,time,rep:form.rep,rem:form.rem,star:form.star,note:$("tNote").value.trim().slice(0,200)};
   let x,prev=null;
@@ -359,18 +361,51 @@ $("restoreFile").addEventListener("change",async e=>{
   if(!j||j.app!=="mahami"||!Array.isArray(j.tasks)){toast(t("badFile"));return}
   const have=new Set(tasks.map(x=>x.id));let n=0;
   for(const x of j.tasks){if(!x||!x.id||have.has(x.id)||!x.t)continue;
-    tasks.push({id:String(x.id).replace(/[^A-Za-z0-9_-]/g,"").slice(0,40),t:String(x.t).slice(0,200),list:x.list==="w"?"w":"p",proj:String(x.proj||"").slice(0,60),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:"",time:/^\d{2}:\d{2}$/.test(x.time||"")?x.time:"",rep:["d","w","m"].includes(x.rep)?x.rep:"",rem:["cal","alarm"].includes(x.rem)?x.rem:"",star:!!x.star,note:String(x.note||"").slice(0,200),done:!!x.done,doneAt:Number(x.doneAt)||undefined,ts:Number(x.ts)||Date.now()});n++}
+    tasks.push({id:String(x.id).replace(/[^A-Za-z0-9_-]/g,"").slice(0,40),t:String(x.t).slice(0,200),list:x.list==="w"?"w":"p",proj:String(x.proj||"").slice(0,60),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:"",time:/^\d{2}:\d{2}$/.test(x.time||"")?x.time:"",rep:["d","w","m"].includes(x.rep)?x.rep:"",rem:["cal","alarm","at","15","60"].includes(x.rem)?x.rem:"",star:!!x.star,note:String(x.note||"").slice(0,200),done:!!x.done,doneAt:Number(x.doneAt)||undefined,ts:Number(x.ts)||Date.now()});n++}
   save();render();closeSheets();toast(t("restored")(n));
 });
+
+/* native app: reminders as phone notifications */
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const LN=NATIVE&&Capacitor.Plugins?Capacitor.Plugins.LocalNotifications:null;
+const nid=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
+const remOff=r=>r==="15"?15:r==="60"?60:0;
+let syncing=false,syncAgain=false;
+async function syncReminders(){
+  if(!LN)return;if(syncing){syncAgain=true;return}syncing=true;
+  try{const p=await LN.getPending();if(p&&p.notifications&&p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+    const now=Date.now(),list=[];
+    for(const x of tasks){if(x.done||!x.rem||!x.date||!x.time)continue;const at=startMs(x)-remOff(x.rem)*6e4;if(at<=now+5000)continue;
+      list.push({id:nid(x.id),title:x.t,body:[x.list==="w"&&x.proj?x.proj:"",fmtTime(x.time),x.note||""].filter(Boolean).join(" · "),schedule:{at:new Date(at),allowWhileIdle:true},channelId:"reminders",extra:{id:x.id}})}
+    list.sort((a,b)=>a.schedule.at-b.schedule.at);
+    if(list.length)await LN.schedule({notifications:list.slice(0,60)});
+  }catch(e){console.log("sync",e)}
+  syncing=false;if(syncAgain){syncAgain=false;syncReminders()}
+}
+async function ensurePerms(){
+  if(!LN)return false;
+  try{let st=await LN.checkPermissions();if(st.display!=="granted")st=await LN.requestPermissions();
+    if(st.display!=="granted"){toast(t("permDenied"));return false}
+    try{const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm&&ex.exact_alarm!=="granted"){toast(t("exactAsk"));await LN.changeExactNotificationSetting()}}catch(e){}
+    return true}catch(e){return false}
+}
+if(NATIVE){
+  $("tRem").innerHTML=["","at","15","60"].map((v,i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}" data-t="${["remNone","remAt","rem15","rem60"][i]}"></button>`).join("");
+  $("againCal").hidden=true;
+  for(const el of document.querySelectorAll('[data-t="aboutRem"]'))el.dataset.t="aboutNative";
+  try{LN&&LN.createChannel({id:"reminders",name:"تذكيرات · Reminders",importance:5,visibility:1,vibration:true})}catch(e){}
+  try{const A=Capacitor.Plugins.App;A&&A.addListener("backButton",()=>{if(document.querySelector(".sheet.open"))closeSheets();else A.exitApp()})}catch(e){}
+  try{LN&&LN.addListener("localNotificationActionPerformed",()=>render())}catch(e){}
+}
 
 /* boot */
 applyLang();
 {const ok=ls.set("tk.probe",Date.now());const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
- if(!ok)showWarn("noStore");else if(!standalone&&isAndroid)showWarn("notInstalled");
+ if(!ok)showWarn("noStore");else if(!standalone&&isAndroid&&!NATIVE)showWarn("notInstalled");
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 setInterval(()=>{if(!document.querySelector(".sheet.open"))render()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if(!NATIVE&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
 </body>
